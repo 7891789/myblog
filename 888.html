@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>田博宇 · 个人主页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ---------- 全局重置 & 基础 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -30%;
+            left: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(120, 80, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%;
+            right: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(255, 80, 180, 0.10) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .profile-card {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(24px) saturate(1.2);
+            -webkit-backdrop-filter: blur(24px) saturate(1.2);
+            border-radius: 56px;
+            padding: 3rem 2.5rem 2.5rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.8rem;
+        }
+
+        .avatar {
+            flex-shrink: 0;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 32px rgba(124, 58, 237, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-info h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+        }
+
+        .profile-info .title-tag {
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(4px);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info .bio {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 480px;
+            line-height: 1.6;
+            margin-top: 0.2rem;
+        }
+
+        .apps-section {
+            margin: 2.8rem 0 2rem;
+        }
+
+        .apps-section .section-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .apps-section .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.10), transparent);
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 28px;
+            padding: 1.8rem 1.6rem 1.6rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(4px);
+            transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 28px 28px 0 0;
+            background: var(--accent, #7c3aed);
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .app-card:hover::before {
+            opacity: 1;
+        }
+
+        .app-card.app-1 {
+            --accent: #8b5cf6;
+        }
+        .app-card.app-2 {
+            --accent: #ec4899;
+        }
+        .app-card.app-3 {
+            --accent: #f59e0b;
+        }
+        .app-card.app-4 {
+            --accent: #06b6d4;
+        }
+
+        .app-icon {
+            font-size: 2.6rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            flex-shrink: 0;
+        }
+
+        .app-card.app-1 .app-icon {
+            background: rgba(139, 92, 246, 0.20);
+            color: #c4b5fd;
+        }
+        .app-card.app-2 .app-icon {
+            background: rgba(236, 72, 153, 0.20);
+            color: #f9a8d4;
+        }
+        .app-card.app-3 .app-icon {
+            background: rgba(245, 158, 11, 0.20);
+            color: #fcd34d;
+        }
+        .app-card.app-4 .app-icon {
+            background: rgba(6, 182, 212, 0.20);
+            color: #67e8f9;
+        }
+
+        .app-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* ---------- 下载按钮区域 ---------- */
+        .download-area {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 0.2rem;
+        }
+
+        .app-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s ease;
+            backdrop-filter: blur(4px);
+            width: 100%;
+        }
+
+        .app-link-btn i {
+            font-size: 0.9rem;
+            transition: transform 0.25s ease;
+        }
+
+        .app-link-btn:hover {
+            background: var(--accent, #7c3aed);
+            border-color: var(--accent, #7c3aed);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.30);
+            transform: scale(1.02);
+        }
+
+        .app-link-btn:hover i {
+            transform: translateX(3px);
+        }
+
+        .app-card.app-1 .app-link-btn:hover {
+            background: #8b5cf6;
+            border-color: #8b5cf6;
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+        }
+        .app-card.app-2 .app-link-btn:hover {
+            background: #ec4899;
+            border-color: #ec4899;
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
+        }
+        .app-card.app-3 .app-link-btn:hover {
+            background: #f59e0b;
+            border-color: #f59e0b;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+        }
+        .app-card.app-4 .app-link-btn:hover {
+            background: #06b6d4;
+            border-color: #06b6d4;
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+        }
+
+        .app-link-btn-small {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 400;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.25s ease;
+            width: 100%;
+        }
+
+        .app-link-btn-small i {
+            font-size: 0.7rem;
+        }
+
+        .app-link-btn-small:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: scale(1.02);
+        }
+
+        .download-divider {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
+            padding: 0 0.2rem;
+        }
+        .download-divider::before,
+        .download-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .profile-footer {
+            margin-top: 2.8rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.25s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.10);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.10);
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.02em;
+        }
+
+        /* ---------- 二维码弹窗 ---------- */
+        .qr-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .qr-overlay.active {
+            display: flex;
+        }
+        .qr-modal {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 32px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            animation: scaleIn 0.3s ease;
+        }
+        .qr-modal img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+        .qr-modal .close-hint {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: #888;
+            user-select: none;
+        }
+        .qr-overlay .close-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 1;
+        }
+        .qr-modal {
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* 响应式 */
+        @media (max-width: 700px) {
+            .profile-card {
+                padding: 2rem 1.5rem 1.8rem;
+                border-radius: 36px;
+            }
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+            .profile-info .bio {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .profile-info h1 {
+                font-size: 1.8rem;
+            }
+            .apps-grid {
+                grid-template-columns: 1fr;
+                gap: 1.4rem;
+            }
+            .app-card {
+                padding: 1.5rem 1.4rem 1.4rem;
+            }
+            .profile-footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .qr-modal img {
+                max-width: 240px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .profile-card {
+                padding: 1.5rem 1rem 1.5rem;
+                border-radius: 28px;
+            }
+            .avatar {
+                width: 76px;
+                height: 76px;
+            }
+            .profile-info h1 {
+                font-size: 1.5rem;
+            }
+            .qr-modal img {
+                max-width: 180px;
+            }
+        }
+
+        .toast-tip {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            opacity: 0;
+            transition: all 0.4s ease;
+            pointer-events: none;
+            z-index: 10000;
+        }
+        .toast-tip.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+
+        <header class="profile-header">
+            <div class="avatar">
+                <img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEY2UFqeC30LwUsvxlXzQABK_EbX4mFS30AAjgpAAIVXcFXaV2PM-SwVmM9BA.jpg" alt="田博宇的头像" />
+            </div>
+            <div class="profile-info">
+                <div class="title-tag">
+                    <i class="fas fa-code" style="margin-right:6px;"></i> 独立开发者
+                </div>
+                <h1>田博宇</h1>
+                <p class="bio">
+                    热爱创造 · 四个小应用，一份大用心，点击下方按钮即可下载
+                </p>
+            </div>
+        </header>
+
+        <section class="apps-section">
+            <div class="section-label">
+                <i class="fas fa-rocket"></i> 我的应用
+            </div>
+
+            <div class="apps-grid">
+
+                <!-- ========================================================= -->
+                <!-- 应用 1：倒水瓶                                              -->
+                <!-- ========================================================= -->
+                <div class="app-card app-1">
+                    <div class="app-icon">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <h3 class="app-name">倒水瓶</h3>
+                    <div class="download-area">
+                        <a href="https://wwbab.lanzouu.com/iDPgv41fne2f" class="app-link-btn" target="_blank">
+                            <i class="fas fa-download"></i> 下载应用（提取码：fukr）
+                        </a>
+                        <div class="download-divider">或</div>
+                        <a href="https://1836213548.share.123pan.cn/123pan/CvNpTd-mATU3" class="app-link-btn-small" target="_blank">
+                            <i class="fas fa-cloud-download-alt"></i> 123云盘 备用
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- 应用 2：公共聊天室                                          -->
+                <!-- ========================================================= -->
+                <div class="app-card app-2">
+                    <div class="app-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="app-name">公共聊天室</h3>
+                    <div class="download-area">
+                        <a href="https://wwbab.lanzouu.com/i5ioL41fovhi" class="app-link-btn" target="_blank">
+                            <i class="fas fa-download"></i> 下载应用（提取码：31gu）
+                        </a>
+                        <div class="download-divider">或</div>
+                        <a href="https://1836213548.share.123pan.cn/123pan/CvNpTd-Vpxu3?pwd=DFGy#u3" class="app-link-btn-small" target="_blank">
+                            <i class="fas fa-cloud-download-alt"></i> 123云盘 备用
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- 应用 3：星辰收集者                                          -->
+                <!-- ========================================================= -->
+                <div class="app-card app-3">
+                    <div class="app-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="app-name">星辰收集者</h3>
+                    <div class="download-area">
+                        <a href="https://wwbab.lanzouu.com/iYX2C41nea4h" class="app-link-btn" target="_blank">
+                            <i class="fas fa-download"></i> 下载应用（提取码：f6tf）
+                        </a>
+                        <div class="download-divider">或</div>
+                        <a href="https://1836213548.share.123pan.cn/123pan/CvNpTd-Tfxu3" class="app-link-btn-small" target="_blank">
+                            <i class="fas fa-cloud-download-alt"></i> 123云盘 备用
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- 应用 4：无尽星轨                                            -->
+                <!-- ========================================================= -->
+                <div class="app-card app-4">
+                    <div class="app-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="app-name">无尽星轨</h3>
+                    <div class="download-area">
+                        <a href="https://wwbab.lanzouu.com/i9NQh41ne7te" class="app-link-btn" target="_blank">
+                            <i class="fas fa-download"></i> 下载应用（提取码：16ei）
+                        </a>
+                        <div class="download-divider">或</div>
+                        <a href="https://1836213548.share.123pan.cn/123pan/CvNpTd-uKDu3" class="app-link-btn-small" target="_blank">
+                            <i class="fas fa-cloud-download-alt"></i> 123云盘 备用
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="profile-footer">
+            <div class="social-links">
+                <a id="wechatIcon" style="cursor:pointer;"><i class="fab fa-weixin"></i></a>
+                <a id="douyinIcon" style="cursor:pointer;"><i class="fab fa-tiktok"></i></a>
+                <a id="qqIcon" style="cursor:pointer;"><i class="fab fa-qq"></i></a>
+            </div>
+            <div class="copyright">
+                © 2026 田博宇 · 用 ❤️ 驱动
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- 二维码弹窗 -->
+    <div class="qr-overlay" id="qrOverlay">
+        <div class="close-area" id="closeArea"></div>
+        <div class="qr-modal">
+            <img id="qrImage" src="" alt="二维码" />
+            <div class="close-hint">点击任意位置关闭</div>
+        </div>
+    </div>
+
+    <div class="toast-tip" id="toastTip">
+        <i class="fas fa-check-circle" style="margin-right:8px;color:#8b5cf6;"></i> 链接已复制
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const qrOverlay = document.getElementById('qrOverlay');
+            const qrImage = document.getElementById('qrImage');
+            const closeArea = document.getElementById('closeArea');
+
+            const WECHAT_QR = 'https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEY2vFqeFO8_-s4w8_FHIBuaR9Ws0amNAACGyIAAhVdyVejKNXwyian2j0E.png';
+            const DOUYIN_QR = 'https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEY2eZqeED2GmzIIlE1ZHivnZHKgo0RhgACaSoAAhVdwVfEe_75viGDgj0E.png';
+            const QQ_QR = 'https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEY2VtqeDE-ff4ZY8eyh8C2Mr2d6S2k3QACXCkAAhVdwVenuMxarpPCmD0E.png';
+
+            function openQr(src) {
+                qrImage.src = src;
+                qrOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeQr() {
+                qrOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('wechatIcon').addEventListener('click', function(e) {
+                e.preventDefault();
+                openQr(WECHAT_QR);
+            });
+            document.getElementById('douyinIcon').addEventListener('click', function(e) {
+                e.preventDefault();
+                openQr(DOUYIN_QR);
+            });
+            document.getElementById('qqIcon').addEventListener('click', function(e) {
+                e.preventDefault();
+                openQr(QQ_QR);
+            });
+
+            closeArea.addEventListener('click', closeQr);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && qrOverlay.classList.contains('active')) {
+                    closeQr();
+                }
+            });
+
+            const toast = document.getElementById('toastTip');
+            let toastTimer = null;
+            window.showToast = function(msg) {
+                if (!toast) return;
+                toast.innerHTML = `<i class="fas fa-info-circle" style="margin-right:8px;color:#8b5cf6;"></i> ${msg}`;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+            };
+
+            console.log('✅ 四个应用：倒水瓶 | 公共聊天室 | 星辰收集者 | 无尽星轨');
+        })();
+    </script>
+
+</body>
+</html>
